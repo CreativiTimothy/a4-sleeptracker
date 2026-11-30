@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- A Back button in the top left on both platforms, styled the way each platform expects. -->
+    <ion-buttons slot="start">
+      <ion-button (click)="back()">
+        <ion-icon slot="start" [name]="isIos ? 'chevron-back' : 'arrow-back'"></ion-icon>
+        @if (isIos) { Back }
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ heading }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button strong="true" (click)="save()" [disabled]="check.errors.length > 0">Save</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list inset="true">
+    <!-- Tapping a row opens the wheel picker. The "field-error" class turns the row red. -->
+    <ion-item button="true" detail="false" (click)="pickStart()" [class.field-error]="check.wakeBeforeBed">
+      <ion-icon slot="start" name="bed-outline"></ion-icon>
+      <ion-label>
+        <p>Went to bed</p>
+        <h2>{{ start.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }}</h2>
+      </ion-label>
+    </ion-item>
+    <ion-item button="true" detail="false" (click)="pickEnd()" [class.field-error]="check.wakeBeforeBed">
+      <ion-icon slot="start" name="sunny-outline"></ion-icon>
+      <ion-label>
+        <p>Woke up</p>
+        <h2>{{ end.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }}</h2>
+      </ion-label>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-label>Total sleep</ion-label>
+      <ion-note slot="end" class="total">{{ durationText }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <!-- Every problem is explained in plain words under the form. -->
+  @for (error of check.errors; track error) {
+    <div class="message error">
+      <ion-icon name="alert-circle"></ion-icon>
+      <span>{{ error }}</span>
+    </div>
+  }
+  @for (warning of check.warnings; track warning) {
+    <div class="message warning">
+      <ion-icon name="alert-circle"></ion-icon>
+      <span>{{ warning }}</span>
+    </div>
+  }
+</ion-content>

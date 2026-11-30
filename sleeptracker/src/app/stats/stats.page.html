@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Statistics</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="shareWeek()" aria-label="Share my week">
+        <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Week picker: the arrows move the 7-day window back and forward. -->
+  <div class="week-nav">
+    <ion-button fill="clear" (click)="previousWeek()" aria-label="Previous week">
+      <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+    </ion-button>
+    <div class="range">
+      <strong>{{ isCurrentWeek() ? 'Last 7 days' : 'Week' }}</strong>
+      <span>{{ rangeLabel() }}</span>
+    </div>
+    <ion-button fill="clear" (click)="nextWeek()" [disabled]="isCurrentWeek()" aria-label="Next week">
+      <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Charts in a sideways-scrolling row. CSS scroll-snap makes each swipe stop on one chart. -->
+  <div class="chart-scroller" #scroller (scroll)="onChartScroll($event)">
+    @for (slide of slides(); track slide.title) {
+      <section class="slide">
+        <h3>{{ slide.title }}</h3>
+        <p class="subtitle">{{ slide.subtitle }}</p>
+        @if (slide.hasData) {
+          <app-vega-chart [spec]="slide.spec"></app-vega-chart>
+        } @else {
+          <div class="no-data">Nothing logged this week yet.</div>
+        }
+      </section>
+    }
+  </div>
+
+  <!-- Dots: the grey one is the chart being shown. Tap a dot to jump to that chart. -->
+  <div class="dots" role="tablist">
+    @for (slide of slides(); track slide.title; let i = $index) {
+      <button
+        type="button"
+        class="dot"
+        role="tab"
+        [class.active]="i === activeSlide()"
+        [attr.aria-label]="'Show ' + slide.title + ' chart'"
+        [attr.aria-selected]="i === activeSlide()"
+        (click)="goToSlide(scroller, i)"
+      ></button>
+    }
+  </div>
+
+  <!-- Summary tiles in a 2 x 3 grid so all six fit on one phone screen without scrolling. -->
+  <div class="tiles">
+    @for (tile of week().tiles; track tile.title) {
+      <button type="button" class="tile" [class.tappable]="tile.dayKey" (click)="openTile(tile)">
+        <span class="tile-title">{{ tile.title }}</span>
+        <span class="tile-value" [class.emoji]="tile.title === 'Average feeling' && tile.value !== '--'">{{ tile.value }}</span>
+        <span class="tile-detail">{{ tile.detail }}</span>
+      </button>
+    }
+  </div>
+</ion-content>

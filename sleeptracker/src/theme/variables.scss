@@ -1,2 +1,101 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+
+/*
+ * Sleep Tracker theme.
+ * The accent color is picked in Settings. SettingsService adds one of these classes
+ * to the <html> element, which overrides Ionic's "primary" color everywhere in the app.
+ * (Ionic needs the -rgb, -contrast, -shade, and -tint versions of each color too.)
+ */
+.accent-indigo {
+  --ion-color-primary: #5b5fc7;
+  --ion-color-primary-rgb: 91, 95, 199;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5053af;
+  --ion-color-primary-tint: #6b6fcc;
+}
+
+.accent-lavender {
+  --ion-color-primary: #9b7fd4;
+  --ion-color-primary-rgb: 155, 127, 212;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #886fba;
+  --ion-color-primary-tint: #a58bd8;
+}
+
+.accent-teal {
+  --ion-color-primary: #1f9e9a;
+  --ion-color-primary-rgb: 31, 158, 154;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1b8b87;
+  --ion-color-primary-tint: #35a7a4;
+}
+
+.accent-rose {
+  --ion-color-primary: #d65a7e;
+  --ion-color-primary-rgb: 214, 90, 126;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #bc4f6e;
+  --ion-color-primary-tint: #da6a8a;
+}
+/* Lighter accent colors in dark mode so text and chart lines stay readable on black. */
+.ion-palette-dark.accent-indigo {
+  --ion-color-primary: #8c8fd7;
+  --ion-color-primary-rgb: 140, 143, 215;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #7b7dbd;
+  --ion-color-primary-tint: #979adb;
+}
+
+.ion-palette-dark.accent-lavender {
+  --ion-color-primary: #b9a5e0;
+  --ion-color-primary-rgb: 185, 165, 224;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #a291c5;
+  --ion-color-primary-tint: #c0aee3;
+}
+
+.ion-palette-dark.accent-teal {
+  --ion-color-primary: #62bbb8;
+  --ion-color-primary-rgb: 98, 187, 184;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #56a4a1;
+  --ion-color-primary-tint: #71c1bf;
+}
+
+.ion-palette-dark.accent-rose {
+  --ion-color-primary: #e28ba4;
+  --ion-color-primary-rgb: 226, 139, 164;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #c67a90;
+  --ion-color-primary-tint: #e496ad;
+}
+
+/* App-specific colors used by the pages (light mode). */
+:root {
+  --app-soft-bg: #f1f1f7; /* background of tiles, emoji buttons, and info boxes */
+  --app-card-gradient: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  --app-night-gradient: linear-gradient(135deg, #1f2250, #3b2a66);
+  --app-card-text: #ffffff;
+  --app-start-bg: #ffffff; /* "Start sleep" button */
+  --app-start-text: var(--ion-color-primary);
+  --ion-color-success: #2e9e5b; /* green Restore button */
+  --ion-color-success-rgb: 46, 158, 91;
+}
+
+/* Dark mode versions. "ion-palette-dark" is Ionic's dark palette class (see global.scss). */
+.ion-palette-dark {
+  --app-soft-bg: #1e1f26;
+  --app-card-gradient: linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.38), rgba(var(--ion-color-primary-rgb), 0.18));
+  --app-start-bg: var(--ion-color-primary);
+  --app-start-text: #000000;
+  --app-night-gradient: linear-gradient(135deg, #14163a, #2b1f4d);
+}

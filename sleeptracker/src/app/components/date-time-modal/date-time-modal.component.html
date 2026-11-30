@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>{{ title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button strong="true" (click)="confirm()">{{ confirmText }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- preferWheel shows the sliding month / day / year (or hour / minute) wheels. -->
+  <!-- min and max stop the user from picking times that aren't allowed (error prevention). -->
+  <ion-datetime
+    [presentation]="presentation"
+    [preferWheel]="true"
+    [(ngModel)]="isoValue"
+    [min]="minIso"
+    [max]="maxIso"
+    hourCycle="h12"
+  ></ion-datetime>
+</ion-content>

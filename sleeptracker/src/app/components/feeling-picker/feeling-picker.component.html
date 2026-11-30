@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="skip()">{{ skipText }}</ion-button>
+    </ion-buttons>
+    <ion-title>{{ step || 'Feeling' }}</ion-title>
+    @if (allowClear && value !== null) {
+      <ion-buttons slot="end">
+        <ion-button color="danger" (click)="clear()">Remove</ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2 class="question">How do you feel?</h2>
+
+  <!-- One big button per face. aria-label gives screen readers the meaning of each emoji. -->
+  <div class="faces">
+    @for (feeling of feelings; track feeling.value) {
+      <button
+        class="face"
+        type="button"
+        [class.selected]="feeling.value === value"
+        [attr.aria-label]="feeling.value + ': ' + feeling.label"
+        (click)="pick(feeling.value)"
+      >
+        <span class="emoji">{{ feeling.emoji }}</span>
+        <span class="label">{{ feeling.label }}</span>
+      </button>
+    }
+  </div>
+</ion-content>

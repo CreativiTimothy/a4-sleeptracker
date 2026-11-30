@@ -1,0 +1,161 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light">
+  <ion-header collapse="condense">
+    <ion-toolbar color="light">
+      <ion-title size="large">Settings</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Appearance -->
+  <ion-list inset="true">
+    <ion-list-header><ion-label>Appearance</ion-label></ion-list-header>
+    <ion-item>
+      <!-- ion-segment: tap one of the three choices. -->
+      <ion-segment [value]="settings().appearance" (ionChange)="setAppearance($event.detail.value)">
+        <ion-segment-button value="system"><ion-label>System</ion-label></ion-segment-button>
+        <ion-segment-button value="light"><ion-label>Light</ion-label></ion-segment-button>
+        <ion-segment-button value="dark"><ion-label>Dark</ion-label></ion-segment-button>
+      </ion-segment>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon slot="start" name="color-palette-outline"></ion-icon>
+      <ion-label>Accent color</ion-label>
+    </ion-item>
+    <div class="swatches">
+      @for (accent of accents; track accent.id) {
+        <button
+          type="button"
+          class="swatch"
+          [style.background]="accent.color"
+          [class.selected]="settings().accent === accent.id"
+          [attr.aria-label]="accent.name"
+          (click)="setAccent(accent.id)"
+        >
+          @if (settings().accent === accent.id) { <ion-icon name="checkmark"></ion-icon> }
+        </button>
+      }
+    </div>
+  </ion-list>
+
+  <!-- Which steps a check-in asks for -->
+  <ion-list inset="true">
+    <ion-list-header><ion-label>Check-ins</ion-label></ion-list-header>
+    <ion-item>
+      <ion-icon slot="start" name="happy-outline"></ion-icon>
+      <ion-toggle [checked]="settings().logFeelings" (ionChange)="setToggle('logFeelings', $event)">
+        <ion-label>Log feelings</ion-label>
+        <ion-note color="medium">Ask for a feeling emoji</ion-note>
+      </ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-icon slot="start" name="book-outline"></ion-icon>
+      <ion-toggle [checked]="settings().logDiary" (ionChange)="setToggle('logDiary', $event)">
+        <ion-label>Log diary</ion-label>
+        <ion-note color="medium">Ask "Anything on your mind?"</ion-note>
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <!-- Reminders (local notifications) -->
+  <ion-list inset="true">
+    <ion-list-header><ion-label>Reminders</ion-label></ion-list-header>
+    <ion-item>
+      <ion-icon slot="start" name="notifications-outline"></ion-icon>
+      <ion-toggle [checked]="settings().notificationsEnabled" (ionChange)="setNotifications($event)">
+        <ion-label>Push notifications to log</ion-label>
+      </ion-toggle>
+    </ion-item>
+
+    @if (settings().notificationsEnabled) {
+      @for (time of settings().reminderTimes; track time; let i = $index) {
+        <ion-item button="true" detail="false" (click)="editReminder(i)">
+          <ion-icon slot="start" name="time-outline"></ion-icon>
+          <ion-label>Check-in at {{ clock(time) }}</ion-label>
+          <ion-button slot="end" fill="clear" color="medium" (click)="removeReminder(i, $event)" aria-label="Remove reminder">
+            <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+          </ion-button>
+        </ion-item>
+      }
+      @if (settings().reminderTimes.length < 6) {
+        <ion-item button="true" detail="false" (click)="editReminder(-1)">
+          <ion-icon slot="start" name="add-circle-outline" color="primary"></ion-icon>
+          <ion-label color="primary">Add a reminder time</ion-label>
+        </ion-item>
+      }
+      <ion-item>
+        <ion-icon slot="start" name="moon-outline"></ion-icon>
+        <ion-toggle [checked]="settings().bedtimeReminderEnabled" (ionChange)="setBedtimeReminder($event)">
+          <ion-label>Bedtime reminder</ion-label>
+        </ion-toggle>
+      </ion-item>
+      @if (settings().bedtimeReminderEnabled) {
+        <ion-item button="true" detail="true" (click)="editBedtime()">
+          <ion-label>Remind me at</ion-label>
+          <ion-note slot="end">{{ clock(settings().bedtimeReminderTime) }}</ion-note>
+        </ion-item>
+      }
+      <ion-item button="true" detail="false" (click)="sendTest()">
+        <ion-icon slot="start" name="paper-plane-outline"></ion-icon>
+        <ion-label>Send a test reminder</ion-label>
+      </ion-item>
+    }
+
+    <ion-item>
+      <ion-icon slot="start" name="phone-portrait-outline"></ion-icon>
+      <ion-toggle [checked]="settings().vibrationEnabled" (ionChange)="setToggle('vibrationEnabled', $event)">
+        <ion-label>Vibration</ion-label>
+        <ion-note color="medium">
+          {{ isIos ? 'In-app haptics. iPhone reminder vibration follows Settings > Sounds & Haptics.' : 'Vibrate for reminders and taps' }}
+        </ion-note>
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+  @if (isWeb && settings().notificationsEnabled) {
+    <ion-note class="footnote">In the browser, reminders only appear while this tab is open. Install the app on a phone for daily reminders.</ion-note>
+  }
+
+  <!-- Data -->
+  <ion-list inset="true">
+    <ion-list-header><ion-label>Data</ion-label></ion-list-header>
+    <ion-item button="true" detail="true" (click)="exportData()">
+      <ion-icon slot="start" name="download-outline"></ion-icon>
+      <ion-label>Export data</ion-label>
+    </ion-item>
+    <ion-item button="true" detail="true" (click)="chooseImportFile()">
+      <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+      <ion-label>Import data</ion-label>
+    </ion-item>
+    <ion-item button="true" detail="true" routerLink="/tabs/settings/deleted">
+      <ion-icon slot="start" name="trash-bin-outline"></ion-icon>
+      <ion-label>Recently deleted</ion-label>
+      @if (deletedCount() > 0) {
+        <ion-badge slot="end" color="medium">{{ deletedCount() }}</ion-badge>
+      }
+    </ion-item>
+    <ion-item button="true" detail="false" (click)="loadSampleData()">
+      <ion-icon slot="start" name="sparkles-outline"></ion-icon>
+      <ion-label>Load sample data</ion-label>
+    </ion-item>
+    <ion-item button="true" detail="false" (click)="eraseAll()">
+      <ion-icon slot="start" name="warning-outline" color="danger"></ion-icon>
+      <ion-label color="danger">Erase all data</ion-label>
+    </ion-item>
+  </ion-list>
+  <!-- Hidden file picker used by "Import data". -->
+  <input #fileInput type="file" accept=".json,application/json" hidden (change)="onImportFile($event)" />
+
+  <ion-list inset="true">
+    <ion-list-header><ion-label>About</ion-label></ion-list-header>
+    <ion-item lines="none">
+      <ion-icon slot="start" name="information-circle-outline"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <p>Sleepiness is rated with the Stanford Sleepiness Scale (Hoddes et al., 1972). Your data stays on this device.</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

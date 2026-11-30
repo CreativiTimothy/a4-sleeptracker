@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">{{ editing ? 'Cancel' : 'Close' }}</ion-button>
+    </ion-buttons>
+    <ion-title>{{ step || 'Diary' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button strong="true" (click)="save()" [disabled]="!editing && text.trim().length === 0">Save</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2 class="question">Anything on your mind?</h2>
+  <p class="hint">Optional. Thoughts, worries, caffeine, naps, anything that might affect your sleep.</p>
+
+  <!-- [counter] shows "12 / 2000" and maxlength stops typing past the limit. -->
+  <ion-textarea
+    [(ngModel)]="text"
+    [autoGrow]="true"
+    [counter]="true"
+    [maxlength]="maxLength"
+    [rows]="6"
+    fill="outline"
+    placeholder="Write as much or as little as you want..."
+    aria-label="Diary note"
+  ></ion-textarea>
+  @if (!editing) {
+    <ion-note>Tap Close to skip.</ion-note>
+  }
+</ion-content>

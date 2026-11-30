@@ -1,0 +1,34 @@
+/* Fill the row so the emoji sits on the right edge. */
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+ion-label {
+  display: block;
+  margin: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+.feeling {
+  font-size: 24px;
+}
+
+p strong {
+  color: var(--ion-text-color);
+}
+
+.deleted {
+  color: var(--ion-color-danger);
+}

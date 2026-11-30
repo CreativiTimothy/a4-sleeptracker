@@ -1,27 +1,82 @@
-#container {
+/* The top "now" card on the Log tab. */
+.now-card {
+  margin-top: 8px;
+  border-radius: 20px;
+  background: var(--app-card-gradient);
+  color: var(--app-card-text);
+}
+
+.now-card.sleeping {
+  background: var(--app-night-gradient);
+}
+
+.now-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.now-card p {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.greeting {
+  margin-bottom: 4px;
+}
+
+.last-night {
+  margin: 4px 0 14px;
+}
+
+.status {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.status ion-icon {
+  font-size: 40px;
+}
+
+.big-button {
+  --border-radius: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* White "Start sleep" button so it stands out on the colored card. */
+.big-button.start {
+  --background: var(--app-start-bg);
+  --color: var(--app-start-text);
+}
+
+.now-card ion-button[fill='outline'] {
+  --border-color: rgba(255, 255, 255, 0.8);
+  --color: #ffffff;
+  --border-radius: 14px;
+}
+
+.now-card ion-button[fill='clear'] {
+  --color: #ffffff;
+  opacity: 0.85;
+}
+
+.empty {
+  padding: 24px 32px;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  color: var(--ion-color-medium);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+.empty .emoji {
+  font-size: 44px;
   margin: 0;
 }
 
-#container a {
-  text-decoration: none;
+.tip {
+  display: block;
+  padding: 8px 16px 0;
+  font-size: 13px;
 }

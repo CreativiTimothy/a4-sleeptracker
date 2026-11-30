@@ -1,0 +1,34 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recently deleted</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-note class="info">Deleted logs are kept here for {{ trashDays }} days, then removed for good.</ion-note>
+
+  <ion-list>
+    @for (day of days(); track day.dayKey) {
+      <ion-item-sliding #sliding>
+        <ion-item button="true" detail="true" [routerLink]="['/tabs/settings/deleted', day.dayKey]" (appLongPress)="confirmRestoreDay(day)">
+          <app-day-row [day]="day" [deletedMode]="true"></app-day-row>
+        </ion-item>
+        <!-- Swipe left for the green Restore button. -->
+        <ion-item-options side="end">
+          <ion-item-option color="success" (click)="restoreDay(day, sliding)">
+            <ion-icon slot="top" name="refresh"></ion-icon>
+            Restore
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <div class="empty">
+        <p class="emoji">🗑️</p>
+        <p>Nothing has been deleted recently.</p>
+      </div>
+    }
+  </ion-list>
+</ion-content>

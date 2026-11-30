@@ -1,0 +1,112 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <!-- ion-back-button shows "< Back" on iOS and an arrow on Android, in the top left. -->
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="backHref"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ title() }}</ion-title>
+    <ion-buttons slot="end">
+      @if (!trash) {
+        @if (day().timeline.length > 0) {
+          <ion-button (click)="deleteDay()" aria-label="Delete this day">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        }
+        <ion-button (click)="add()" aria-label="Add a log">
+          <ion-icon slot="icon-only" name="add"></ion-icon>
+        </ion-button>
+      } @else if (day().timeline.length > 0) {
+        <ion-button color="success" (click)="restoreAll()">Restore all</ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (trash) {
+    <p class="banner">These logs were deleted. Swipe left or press and hold one to restore it.</p>
+  }
+
+  <ion-list class="timeline">
+    @for (log of day().timeline; track log.id) {
+      <ion-item-sliding #sliding>
+        <!-- The night of sleep (always first because it starts the evening before). -->
+        @if (asNight(log); as night) {
+          <ion-item button="true" detail="false" (click)="editNight(night)" (appLongPress)="trash ? confirmRestoreLog(log) : confirmDeleteLog(log)">
+            <ion-icon slot="start" name="moon" color="primary"></ion-icon>
+            <ion-label>
+              <p class="stamp">{{ time(night.sleepStart) }} to {{ time(night.sleepEnd) }}</p>
+              <h2>Night of sleep</h2>
+              <p><strong>{{ night.durationString() }}</strong> · went to bed {{ time(night.sleepStart) }}, woke up {{ time(night.sleepEnd) }}</p>
+            </ion-label>
+          </ion-item>
+        }
+
+        <!-- A check-in: each part can be tapped to edit just that part. -->
+        @if (asCheckIn(log); as checkIn) {
+          <ion-item (appLongPress)="trash ? confirmRestoreLog(log) : confirmDeleteLog(log)">
+            <div class="check-in">
+              <button type="button" class="stamp tap" (click)="editTime(checkIn)">
+                {{ time(checkIn.loggedAt) }} · {{ checkInLabel(checkIn) }}
+              </button>
+
+              <button type="button" class="tap sleepiness" (click)="editSleepiness(checkIn)">
+                <span class="badge">{{ checkIn.sleepiness }}</span>
+                <span>{{ scaleText(checkIn.sleepiness) }}</span>
+              </button>
+
+              @if (checkIn.feeling !== null || settingsService.settings().logFeelings) {
+                <button type="button" class="tap feeling" (click)="editFeeling(checkIn)">
+                  @if (checkIn.feeling !== null) {
+                    <span class="emoji">{{ emoji(checkIn.feeling) }}</span>
+                  } @else if (!trash) {
+                    <span class="placeholder">Tap to add how you felt</span>
+                  }
+                </button>
+              }
+
+              @if (checkIn.diary || (settingsService.settings().logDiary && !trash)) {
+                <button type="button" class="tap diary" (click)="editDiary(checkIn)">
+                  @if (checkIn.diary) {
+                    <span>{{ checkIn.diary }}</span>
+                  } @else {
+                    <span class="placeholder">Tap to add a diary note</span>
+                  }
+                </button>
+              }
+            </div>
+          </ion-item>
+        }
+
+        <!-- Swipe left: red Delete in a normal day, green Restore in Recently deleted. -->
+        <ion-item-options side="end">
+          @if (trash) {
+            <ion-item-option color="success" (click)="restoreLog(log, sliding)">
+              <ion-icon slot="top" name="refresh"></ion-icon>
+              Restore
+            </ion-item-option>
+          } @else {
+            <ion-item-option color="danger" (click)="deleteLog(log, sliding)">
+              <ion-icon slot="top" name="trash"></ion-icon>
+              Delete
+            </ion-item-option>
+          }
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <div class="empty">
+        <p class="emoji">📝</p>
+        @if (trash) {
+          <p>Nothing left to restore for this day.</p>
+        } @else {
+          <p><strong>Nothing logged for this day yet.</strong></p>
+          <p>Tap <strong>+</strong> in the top right to add a night of sleep or a check-in.</p>
+        }
+      </div>
+    }
+  </ion-list>
+
+  @if (!trash && day().timeline.length > 0) {
+    <ion-note class="tip">Tap any part of a log to change it. Swipe left or press and hold to delete.</ion-note>
+  }
+</ion-content>

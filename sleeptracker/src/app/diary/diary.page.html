@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Diary</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <!-- debounce waits until the user pauses typing before filtering. -->
+    <ion-searchbar
+      placeholder="Search your diary"
+      [debounce]="250"
+      [ngModel]="search()"
+      (ionInput)="onSearch($event.detail.value)"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    @for (entry of visibleEntries(); track entry.id) {
+      <ion-item-sliding #sliding>
+        <ion-item lines="full">
+          <ion-label class="ion-text-wrap">
+            <!-- Tapping the date opens that day; tapping the text edits the note. -->
+            <button type="button" class="stamp" (click)="openDay(entry)">
+              {{ stamp(entry) }} @if (emoji(entry)) { <span class="emoji">{{ emoji(entry) }}</span> }
+            </button>
+            <button type="button" class="text" (click)="edit(entry)">{{ entry.diary }}</button>
+          </ion-label>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="deleteNote(entry, sliding)">
+            <ion-icon slot="top" name="trash"></ion-icon>
+            Delete
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <div class="empty">
+        <p class="emoji-big">📖</p>
+        @if (search()) {
+          <p>No diary notes match "{{ search() }}".</p>
+        } @else {
+          <p><strong>Your diary is empty.</strong></p>
+          <p>Notes you write when you check in ("Anything on your mind?") show up here.</p>
+        }
+      </div>
+    }
+  </ion-list>
+
+  <ion-infinite-scroll [disabled]="visibleCount() >= entries().length" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingText="Loading more notes..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

@@ -34,4 +34,25 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/*
+ * Sleep Tracker: dark.class.css is used instead of dark.system.css so the user can pick
+ * System, Light, or Dark in Settings. SettingsService adds the "ion-palette-dark" class itself
+ * (and follows the phone's setting when "System" is chosen).
+ */
+@import '@ionic/angular/css/palettes/dark.class.css';
+
+/* Red text for destructive buttons in alerts ("Delete", "Discard changes"), as iOS and Android do. */
+.alert-button-danger {
+  color: var(--ion-color-danger) !important;
+}
+
+/* Slightly larger, rounder cards and lists for a softer, calmer look. */
+ion-list[inset='true'],
+ion-card {
+  border-radius: 16px;
+}
+
+/* Emoji look the same size everywhere. */
+.emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}

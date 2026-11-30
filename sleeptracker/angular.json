@@ -33,11 +33,17 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "sql-wasm.wasm",
+                "input": "node_modules/sql.js/dist",
+                "output": "assets"
               }
             ],
             "styles": ["src/global.scss", "src/theme/variables.scss"],
             "scripts": [],
-            "browser": "src/main.ts"
+            "browser": "src/main.ts",
+            "allowedCommonJsDependencies": ["localforage", "jszip", "browser-fs-access", "sql.js", "fast-json-stable-stringify", "json-stringify-pretty-compact"]
           },
           "configurations": {
             "production": {

@@ -1,0 +1,88 @@
+.timeline ion-item {
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+}
+
+.stamp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-color-primary) !important;
+}
+
+.check-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 0;
+}
+
+/* Each editable part is a plain button so a tap edits just that part. */
+.tap {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--ion-text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sleepiness {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--ion-color-primary-contrast);
+  background: var(--ion-color-primary);
+}
+
+.feeling .emoji {
+  font-size: 30px;
+}
+
+.diary {
+  width: 100%;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.placeholder {
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+.banner {
+  margin: 12px 16px 0;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--ion-color-medium);
+}
+
+.empty .emoji {
+  font-size: 44px;
+  margin: 0;
+}
+
+.tip {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13px;
+}

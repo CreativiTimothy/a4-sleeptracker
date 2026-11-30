@@ -1,0 +1,20 @@
+<ion-label>
+  <div class="title-row">
+    <h2>{{ title }}</h2>
+    @if (feeling) {
+      <span class="feeling" aria-label="Average feeling">{{ feeling }}</span>
+    }
+  </div>
+  @if (day.sleep) {
+    <!-- Sleep duration in bold, then the time slept and the time woke up. -->
+    <p><strong>{{ day.sleep.durationString() }}</strong> · {{ day.sleep.rangeString() }}</p>
+  } @else {
+    <p>No night logged</p>
+  }
+  @if (sleepinessText) {
+    <p>{{ sleepinessText }}</p>
+  }
+  @if (deletedMode) {
+    <p class="deleted">{{ day.timeline.length }} deleted item{{ day.timeline.length === 1 ? '' : 's' }}</p>
+  }
+</ion-label>

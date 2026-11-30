@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="skip()">{{ skipText }}</ion-button>
+    </ion-buttons>
+    <ion-title>{{ step || 'Sleepiness' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2 class="question">{{ title }}</h2>
+  <p class="hint">Scroll the wheel, then tap {{ confirmText }}. (Stanford Sleepiness Scale)</p>
+
+  <!-- Inline wheel picker. (ionChange) fires when the wheel settles on a row. -->
+  <ion-picker>
+    <ion-picker-column [value]="value" (ionChange)="onWheelChange($event)">
+      @for (option of options; track option.value) {
+        <ion-picker-column-option [value]="option.value">{{ option.value }} · {{ option.short }}</ion-picker-column-option>
+      }
+    </ion-picker-column>
+  </ion-picker>
+
+  <!-- The full official wording of the selected rating. -->
+  <div class="full-text">
+    <span class="number">{{ value }}</span>
+    <span>{{ fullText }}</span>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-padding">
+  <ion-button expand="block" size="large" (click)="confirm()">{{ confirmText }}</ion-button>
+</ion-footer>

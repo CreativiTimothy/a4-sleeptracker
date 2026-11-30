@@ -1,0 +1,43 @@
+ion-item h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ion-text-color);
+}
+
+/* Red highlight for the bedtime and wake-up rows when wake-up is not after bedtime. */
+ion-item.field-error {
+  --background: rgba(var(--ion-color-danger-rgb), 0.14);
+  --color: var(--ion-color-danger);
+}
+
+ion-item.field-error ion-icon,
+ion-item.field-error p {
+  color: var(--ion-color-danger);
+}
+
+.message {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 20px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.message ion-icon {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+.error {
+  color: var(--ion-color-danger);
+}
+
+.warning {
+  color: var(--ion-color-warning-shade);
+}

@@ -1,0 +1,39 @@
+.question {
+  margin: 8px 0 4px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0 0 16px;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+.full-text {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--app-soft-bg);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.number {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--ion-color-primary-contrast);
+  background: var(--ion-color-primary);
+}
+
+ion-footer {
+  background: var(--ion-background-color);
+}

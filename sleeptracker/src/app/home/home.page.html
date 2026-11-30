@@ -1,20 +1,95 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Sleep Log
     </ion-title>
+    <!-- "+" in the top right adds a day the user forgot to log. -->
+    <ion-buttons slot="end">
+      <ion-button (click)="addDay()" aria-label="Add a day">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Sleep Log</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- Top card: the most common actions are one tap away as soon as the app opens. -->
+  <ion-card class="now-card" [class.sleeping]="sleepService.activeSleepStart()">
+    <ion-card-content>
+      @if (sleepService.activeSleepStart()) {
+        <div class="status">
+          <ion-icon name="moon"></ion-icon>
+          <div>
+            <h2>Sleeping since {{ activeSince }}</h2>
+            <p>{{ activeElapsed }} so far</p>
+          </div>
+        </div>
+        <ion-button class="big-button" expand="block" size="large" color="warning" (click)="stopSleep()">
+          <ion-icon slot="start" name="sunny"></ion-icon>
+          Stop, I'm awake
+        </ion-button>
+      } @else {
+        <h2 class="greeting">{{ greeting }}</h2>
+        <p class="last-night">Last night: {{ lastNightText }}</p>
+        <ion-button class="big-button start" expand="block" size="large" (click)="startSleep()">
+          <ion-icon slot="start" name="moon"></ion-icon>
+          Start sleep
+        </ion-button>
+        <ion-button expand="block" fill="outline" (click)="checkInNow()">
+          <ion-icon slot="start" name="time-outline"></ion-icon>
+          Check in now
+        </ion-button>
+        <ion-button expand="block" fill="clear" size="small" (click)="logPastNight()">
+          Forgot to tap Start? Log a past night
+        </ion-button>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>History</ion-label>
+    </ion-list-header>
+
+    <!-- ion-item-sliding: swipe the row left to reveal the red Delete button. -->
+    @for (day of visibleDays(); track trackDay(day)) {
+      <ion-item-sliding #sliding>
+        <ion-item
+          button="true"
+          detail="true"
+          [routerLink]="['/tabs/log/day', day.dayKey]"
+          (appLongPress)="confirmDeleteDay(day)"
+        >
+          <app-day-row [day]="day"></app-day-row>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="deleteDay(day, sliding)">
+            <ion-icon slot="top" name="trash"></ion-icon>
+            Delete
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <div class="empty">
+        <p class="emoji">🌙</p>
+        <p><strong>No logs yet.</strong></p>
+        <p>Tap <strong>Start sleep</strong> when you go to bed tonight, or load sample data in Settings to explore.</p>
+      </div>
+    }
+  </ion-list>
+
+  @if (days().length > 0) {
+    <ion-note class="tip">Tip: swipe a day left or press and hold it to delete it.</ion-note>
+  }
+
+  <!-- Loads 7 more days each time the user scrolls near the bottom. -->
+  <ion-infinite-scroll [disabled]="visibleCount() >= days().length" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content loadingText="Loading more days..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
 </ion-content>
